@@ -1,0 +1,84 @@
+---
+import { academicService } from '../data/experience';
+---
+
+<section id="service" class="section" aria-labelledby="service-heading">
+  <div class="container">
+    <header class="section-header">
+      <div class="section-heading-group">
+        <span class="section-kicker tabular">04 / ACADEMIC SERVICE</span>
+        <h2 id="service-heading">Conference Reviewing</h2>
+      </div>
+    </header>
+
+    <ul class="service-grid">
+      {academicService.map((item) => (
+        <li class="service-card">
+          <span class="service-years tabular">{item.years}</span>
+          <span class="service-acronym">{item.acronym}</span>
+          <p class="service-venue">{item.venue}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .service-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 36rem) {
+    .service-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .service-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-bg-surface);
+    border: 1px solid transparent;
+    box-shadow: var(--shadow-border);
+  }
+
+  .service-years {
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 500;
+    color: var(--color-accent-text);
+    white-space: nowrap;
+  }
+
+  .service-acronym {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--color-text-primary);
+    white-space: nowrap;
+    margin-block-start: var(--space-1);
+  }
+
+  .service-venue {
+    font-size: var(--text-caption);
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+    margin-block-start: var(--space-1);
+  }
+</style>

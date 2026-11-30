@@ -1,0 +1,697 @@
+% !TeX program = lualatex
+\RequirePackage{fix-cm}
+% ==================== Adaptive layout ====================
+% Edit these two lines to retarget the CV. Everything else refits automatically.
+%   \cvpaper   a4paper | letterpaper
+%   \cvtier    auto | 0 | 1 | 2 | 3 | 4
+% auto picks the first tier that fits on one page:
+%   0  standard spacing, 10pt
+%   1  tight spacing, 10pt
+%   2  compact margins, 10pt
+%   3  9.5pt type
+%   4  dense 9pt type
+\def\cvpaper{a4paper}
+\def\cvtier{auto}
+\def\cvtierauto{auto}
+
+\expandafter\documentclass\expandafter[\cvpaper,10pt]{article}
+
+% ==================== Packages ====================
+\begingroup
+\edef\x{\endgroup\noexpand\usepackage[\cvpaper]{geometry}}
+\x
+\geometry{margin=0.6in,headheight=0pt,headsep=0pt,footskip=0pt}
+
+\usepackage[T1]{fontenc}
+\usepackage{tgpagella}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{fontawesome5}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{calc}
+\usepackage{etoolbox}
+\usepackage{xparse}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=false,
+  pdfborder={0 0 0},
+  pdfnewwindow=true,
+  hypertexnames=false,
+  pdftitle={Bingliang Li - Curriculum Vitae},
+  pdfauthor={Bingliang Li}
+}
+
+% ==================== Color Palette ====================
+\definecolor{accent}{RGB}{44, 96, 178}
+\definecolor{ink}{RGB}{24, 28, 34}
+\definecolor{muted}{RGB}{96, 104, 118}
+\definecolor{rulecol}{RGB}{185, 204, 232}
+
+% ==================== Registers ====================
+\newdimen\cvtopdim
+\newdimen\cvbotdim
+\newdimen\cvsidedim
+\newdimen\cvmeasurehsize
+\newdimen\cvtargetht
+\newdimen\cvmeasureht
+\newdimen\cvbaseht
+\newdimen\cvslack
+\newdimen\cvunit
+\newdimen\cvtmp
+\newdimen\cvmaxvenuewidth
+\newdimen\cvvenuewidth
+\newdimen\cvleftwidth
+\newdimen\cvfooterreserve
+\newdimen\cvsecskip
+\newdimen\cvsecskipbase
+\newdimen\cvsecafter
+\newdimen\cvsecafterbase
+\newdimen\cventrygap
+\newdimen\cventrygapbase
+\newdimen\cvpubgap
+\newdimen\cvpubgapbase
+\newdimen\cvpubinner
+\newdimen\cvitemsep
+\newdimen\cvitemsepbase
+\newdimen\cvsvcitemsep
+\newdimen\cvsvcitemsepbase
+\newdimen\cvlisttopsep
+\newdimen\cvlisttopbase
+\newdimen\cvnamegap
+\newdimen\cvnamegapbase
+\newcount\cvweight
+\newcount\cvtierchosen
+\newbox\cvmeasurebox
+
+\newcounter{cvsecs}
+\newcounter{cventryseps}
+\newcounter{cvpubseps}
+\newcounter{cvitems}
+\newcounter{cvsvcitems}
+\newcounter{cvlists}
+
+% ==================== Global Layout ====================
+\pagestyle{empty}
+\pagenumbering{gobble}
+\flushbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\multicolsep}{0pt}
+\setlength{\premulticols}{0pt}
+\setlength{\postmulticols}{0pt}
+\setlength{\columnsep}{1.55em}
+\color{ink}
+
+% ==================== Tier Tables ====================
+% Page and display sizes: top, bottom, side, body, baseline,
+% name, name baseline, section, section baseline.
+\newcommand{\cvsetpage}[9]{%
+  \def\cvtopmargin{#1}%
+  \def\cvbottommargin{#2}%
+  \def\cvsidemargin{#3}%
+  \def\cvfontsize{#4}%
+  \def\cvbaseline{#5}%
+  \def\cvnamesize{#6}%
+  \def\cvnamebase{#7}%
+  \def\cvsectionsize{#8}%
+  \def\cvsectionbase{#9}%
+  \cvtopdim=\cvtopmargin\relax
+  \cvbotdim=\cvbottommargin\relax
+  \cvsidedim=\cvsidemargin\relax
+  \cvmeasurehsize=\dimexpr\paperwidth-2\cvsidedim\relax
+}
+% Text sizes: small, small baseline, bullet, footer, footer baseline, array stretch.
+\newcommand{\cvsettype}[6]{%
+  \def\cvsmallsize{#1}%
+  \def\cvsmallbase{#2}%
+  \def\cvbulletsize{#3}%
+  \def\cvfootsize{#4}%
+  \def\cvfootbase{#5}%
+  \def\cvarraystretch{#6}%
+  \def\cvbulletbase{8}%
+  \def\cvtinysize{5}%
+  \def\cvtinybase{6}%
+  \setbox\cvmeasurebox=\hbox{{\fontsize{\cvfootsize}{\cvfootbase}\selectfont\textit{Last update: Sept. 2026}}}%
+  \cvfooterreserve=\dimexpr\ht\cvmeasurebox+\dp\cvmeasurebox+1.5pt\relax
+  \cvtargetht=\dimexpr\paperheight-\cvtopdim-\cvbotdim-\cvfooterreserve-2pt\relax
+}
+
+\newcommand{\cvloadtier}[1]{%
+  \cvtierchosen=#1\relax
+  \ifcase#1\relax
+    % Tier 0 — standard 10pt
+    \cvsetpage{0.56in}{0.50in}{0.56in}{10}{12.84}{24.88}{29}{12.45}{15}%
+    \cvsettype{9}{11.2}{7}{8.5}{10.2}{1.26}%
+    \cvnamegapbase=6.5pt
+    \cvsecskipbase=14pt
+    \cvsecafterbase=6pt
+    \cventrygapbase=6.5pt
+    \cvpubgapbase=7.5pt
+    \cvpubinner=1.8pt
+    \cvitemsepbase=2.2pt
+    \cvsvcitemsepbase=3.1pt
+    \cvlisttopbase=3pt
+  \or
+    % Tier 1 — tight spacing, 10pt, same margins
+    \cvsetpage{0.56in}{0.50in}{0.56in}{10}{12.48}{24.4}{28.4}{12.2}{14.6}%
+    \cvsettype{9}{11}{6.8}{8.4}{10}{1.16}%
+    \cvnamegapbase=4.5pt
+    \cvsecskipbase=10pt
+    \cvsecafterbase=4.5pt
+    \cventrygapbase=4.5pt
+    \cvpubgapbase=5pt
+    \cvpubinner=1.4pt
+    \cvitemsepbase=1.5pt
+    \cvsvcitemsepbase=2.2pt
+    \cvlisttopbase=2pt
+  \or
+    % Tier 2 — compact margins, 10pt
+    \cvsetpage{0.44in}{0.40in}{0.46in}{10}{12.24}{23.6}{27.5}{12}{14.4}%
+    \cvsettype{9}{10.8}{6.7}{8.2}{9.8}{1.12}%
+    \cvnamegapbase=3.5pt
+    \cvsecskipbase=9pt
+    \cvsecafterbase=4pt
+    \cventrygapbase=3.5pt
+    \cvpubgapbase=4pt
+    \cvpubinner=1.2pt
+    \cvitemsepbase=1.2pt
+    \cvsvcitemsepbase=1.8pt
+    \cvlisttopbase=1.6pt
+  \or
+    % Tier 3 — 9.5pt
+    \cvsetpage{0.42in}{0.38in}{0.44in}{9.5}{11.4}{22}{25.5}{11.4}{13.7}%
+    \cvsettype{8.6}{10.4}{6.5}{8}{9.6}{1.10}%
+    \cvnamegapbase=3pt
+    \cvsecskipbase=8pt
+    \cvsecafterbase=3.5pt
+    \cventrygapbase=3pt
+    \cvpubgapbase=3.5pt
+    \cvpubinner=1.1pt
+    \cvitemsepbase=1pt
+    \cvsvcitemsepbase=1.5pt
+    \cvlisttopbase=1.3pt
+  \else
+    % Tier 4 — dense 9pt
+    \cvsetpage{0.38in}{0.35in}{0.42in}{9}{10.6}{20.5}{24}{10.8}{13}%
+    \cvsettype{8.15}{9.8}{6.2}{7.6}{9.1}{1.06}%
+    \cvnamegapbase=2.5pt
+    \cvsecskipbase=7pt
+    \cvsecafterbase=3pt
+    \cventrygapbase=2.5pt
+    \cvpubgapbase=3pt
+    \cvpubinner=1pt
+    \cvitemsepbase=0.8pt
+    \cvsvcitemsepbase=1.2pt
+    \cvlisttopbase=1pt
+  \fi
+  \cvnamegap=\cvnamegapbase
+  \cvsecskip=\cvsecskipbase
+  \cvsecafter=\cvsecafterbase
+  \cventrygap=\cventrygapbase
+  \cvpubgap=\cvpubgapbase
+  \cvitemsep=\cvitemsepbase
+  \cvsvcitemsep=\cvsvcitemsepbase
+  \cvlisttopsep=\cvlisttopbase
+}
+
+% ==================== Spacing Distribution ====================
+% #1 length  #2 per-gap weight  #3 cap
+\newcommand{\cvadddimen}[3]{%
+  \cvtmp=\dimexpr#2\cvunit\relax
+  \ifdim\cvtmp>#3\relax\cvtmp=#3\relax\fi
+  \advance#1 by \cvtmp
+}
+
+\newcommand{\cvrevertgaps}{%
+  \cvnamegap=\cvnamegapbase
+  \cvsecskip=\cvsecskipbase
+  \cvsecafter=\cvsecafterbase
+  \cventrygap=\cventrygapbase
+  \cvpubgap=\cvpubgapbase
+  \cvitemsep=\cvitemsepbase
+  \cvsvcitemsep=\cvsvcitemsepbase
+  \cvlisttopsep=\cvlisttopbase
+}
+
+\newcommand{\cvapplyslack}{%
+  \cvslack=\dimexpr\cvtargetht-\cvmeasureht\relax
+  \ifdim\cvslack<0pt \cvslack=0pt \fi
+  \cvrevertgaps
+  \cvweight=\numexpr
+      2
+    + 4*\value{cvsecs}
+    + 2*\value{cvsecs}
+    + 2*\value{cventryseps}
+    + 2*\value{cvpubseps}
+    + 1*\value{cvlists}
+    + 1*\value{cvitems}
+    + 2*\value{cvsvcitems}
+    \relax
+  \cvunit=\cvslack
+  \ifnum\cvweight>0
+    \divide\cvunit by \cvweight
+  \else
+    \cvunit=0pt
+  \fi
+  \cvadddimen{\cvnamegap}{2}{4pt}%
+  \cvadddimen{\cvsecskip}{4}{8pt}%
+  \cvadddimen{\cvsecafter}{2}{3pt}%
+  \cvadddimen{\cventrygap}{2}{5pt}%
+  \cvadddimen{\cvpubgap}{2}{4pt}%
+  \cvadddimen{\cvlisttopsep}{1}{2pt}%
+  \cvadddimen{\cvitemsep}{1}{1.6pt}%
+  \cvadddimen{\cvsvcitemsep}{2}{2.4pt}%
+}
+
+% ==================== Measurement ====================
+\newcommand{\cvresetcounts}{%
+  \setcounter{cvsecs}{0}%
+  \setcounter{cventryseps}{0}%
+  \setcounter{cvpubseps}{0}%
+  \setcounter{cvitems}{0}%
+  \setcounter{cvsvcitems}{0}%
+  \setcounter{cvlists}{0}%
+}
+
+\newcommand{\cvrefreshlists}{%
+  \setlist[cvlist]{%
+    label=\cvlistlabel,
+    leftmargin=1.25em,
+    labelsep=0.48em,
+    topsep=\the\cvlisttopsep,
+    partopsep=0pt,
+    parsep=0pt,
+    itemsep=\the\cvitemsep,
+    before=\stepcounter{cvlists}%
+  }%
+  \setlist[cvservicelist]{%
+    label=\cvsvclabel,
+    leftmargin=1.25em,
+    labelsep=0.48em,
+    topsep=0.5pt,
+    partopsep=0pt,
+    parsep=0pt,
+    itemsep=\the\cvsvcitemsep
+  }%
+}
+
+\newcommand{\cvpreparemeasure}{%
+  \hsize=\cvmeasurehsize
+  \linewidth=\hsize
+  \textwidth=\hsize
+  \columnwidth=\hsize
+  \vsize=\maxdimen
+  \parindent=0pt
+  \parskip=0pt
+  \hfuzz=\maxdimen
+  \vfuzz=\maxdimen
+  \hbadness=10000
+  \vbadness=10000
+  \emergencystretch=2em
+  \fontsize{\cvfontsize}{\cvbaseline}\selectfont
+  \def\href##1##2{##2}%
+  \expandafter\def\csname href \endcsname##1##2{##2}%
+  \cvrefreshlists
+}
+
+\newcommand{\cvmeasurepass}[1]{%
+  \setbox\cvmeasurebox=\vbox{%
+    \cvpreparemeasure
+    #1%
+  }%
+}
+
+\newcommand{\cvmeasure}[1]{%
+  \cvvenuewidth=86pt
+  \global\cvmaxvenuewidth=0pt
+  \cvresetcounts
+  \cvmeasurepass{#1}%
+  \ifdim\cvmaxvenuewidth>0pt
+    \cvvenuewidth=\dimexpr\cvmaxvenuewidth+3pt\relax
+  \fi
+  \cvresetcounts
+  \cvmeasurepass{#1}%
+  \cvmeasureht=\dimexpr\ht\cvmeasurebox+\dp\cvmeasurebox\relax
+}
+
+\newcommand{\cvmeasureheight}[1]{%
+  \cvresetcounts
+  \cvmeasurepass{#1}%
+  \cvmeasureht=\dimexpr\ht\cvmeasurebox+\dp\cvmeasurebox\relax
+}
+
+\newcommand{\cvfinalizespacing}[1]{%
+  \cvbaseht=\cvmeasureht
+  \cvapplyslack
+  \cvmeasureheight{#1}%
+  \ifdim\cvmeasureht>\cvtargetht
+    \cvrevertgaps
+    \cvmeasureht=\cvbaseht
+    \cvslack=0pt
+  \fi
+  \typeout{CV adaptive fit: tier \the\cvtierchosen,
+    body \the\cvmeasureht,
+    target \the\cvtargetht,
+    slack \the\cvslack,
+    venue \the\cvvenuewidth}%
+}
+
+\newcommand{\cvtrytier}[2]{%
+  \cvloadtier{#1}%
+  \cvmeasure{#2}%
+  \long\def\cvnextstep{\cvfinalizespacing{#2}}%
+  \ifdim\cvmeasureht>\cvtargetht
+    \ifnum#1<4
+      \long\def\cvnextstep{\cvtrytier{\the\numexpr#1+1\relax}{#2}}%
+    \fi
+  \fi
+  \cvnextstep
+}
+
+\newcommand{\cvselect}[1]{%
+  \ifx\cvtier\cvtierauto
+    \cvtrytier{0}{#1}%
+  \else
+    \cvloadtier{\cvtier}%
+    \cvmeasure{#1}%
+    \cvfinalizespacing{#1}%
+  \fi
+}
+
+\newcommand{\cvglobalizegeometry}{%
+  \edef\cvgeoopts{%
+    top=\cvtopmargin,
+    bottom=\cvbottommargin,
+    left=\cvsidemargin,
+    right=\cvsidemargin,
+    headheight=0pt,
+    headsep=0pt,
+    footskip=0pt%
+  }%
+  \expandafter\newgeometry\expandafter{\cvgeoopts}%
+  % Measurement used this exact text width. Keep the shipped page on it,
+  % and make the assignment survive the cvpage environment group.
+  \global\textwidth=\cvmeasurehsize
+  \global\hsize=\cvmeasurehsize
+  \global\linewidth=\cvmeasurehsize
+  \global\columnwidth=\cvmeasurehsize
+  \global\textheight=\dimexpr\paperheight-\cvtopdim-\cvbotdim\relax
+  \global\vsize=\textheight
+  \global\oddsidemargin=\dimexpr\cvsidedim-1in\relax
+  \global\evensidemargin=\oddsidemargin
+  \global\topmargin=\dimexpr\cvtopdim-1in\relax
+  \global\headheight=0pt
+  \global\headsep=0pt
+  \global\footskip=0pt
+  \global\hoffset=0pt
+  \global\voffset=0pt
+  \global\csname @colht\endcsname=\textheight
+  \global\csname @colroom\endcsname=\textheight
+}
+
+% ==================== Content Macros ====================
+\newcommand{\cvfont}[2]{\fontsize{#1}{#2}\selectfont}
+
+% Bold Song, closer to the weight of Pagella small caps.
+% Songti SC Black on macOS; Fandol Song Bold elsewhere.
+\def\cvzhface{FandolSong-Bold.otf}
+\directlua{
+  local f = io.open("/System/Library/Fonts/Supplemental/Songti.ttc", "rb")
+  if f then
+    f:close()
+    token.set_macro("cvzhface", "name:Songti SC Black")
+  end
+}
+\newcommand{\cvzhname}{%
+  \begingroup
+    \mdseries\upshape\color{ink}%
+    \cvtmp=\fpeval{0.92*\cvnamesize}pt\relax
+    \font\cvzhfont={\cvzhface} at \cvtmp
+    \raisebox{0.01em}{\cvzhfont 李炳良}%
+  \endgroup
+}
+
+\newcommand{\cvsep}{%
+  \hspace{0.42em}{\color{muted!45}|}\hspace{0.42em}%
+}
+\newcommand{\cvcontactsep}{%
+  \unskip\penalty0\cvsep
+}
+
+\newcommand{\cvlink}[2]{%
+  \href{#1}{#2\hspace{0.16em}{\cvfont{\cvtinysize}{\cvtinybase}\raisebox{0.15ex}{\color{accent}$\nearrow$}}}%
+}
+
+\newcommand{\cvbullet}{%
+  {\cvfont{\cvbulletsize}{\cvbulletbase}\color{accent}\raisebox{0.18ex}{\textbullet}}%
+}
+\newcommand{\cvlistlabel}{\stepcounter{cvitems}\cvbullet}
+\newcommand{\cvsvclabel}{\stepcounter{cvsvcitems}\cvbullet}
+
+\newcommand{\cvsection}[1]{%
+  \par
+  \stepcounter{cvsecs}%
+  \addvspace{\cvsecskip}%
+  \nopagebreak
+  {\cvfont{\cvsectionsize}{\cvsectionbase}\bfseries\scshape\color{accent}%
+    \noindent #1\hspace{0.55em}%
+    {\color{rulecol}\leaders\hrule height 0.52ex depth -0.40ex\hfill\kern0pt}\par}%
+  \nopagebreak
+  \vspace{\cvsecafter}%
+}
+
+\newcommand{\cventry}[3]{%
+  \par\noindent
+  {\bfseries #1}\cvsep #2\hfill
+  {\cvfont{\cvsmallsize}{\cvsmallbase}\color{muted}#3}\par
+  \nopagebreak
+}
+
+\newcommand{\cventrysep}{%
+  \par\vspace{\cventrygap}%
+  \stepcounter{cventryseps}%
+}
+
+\newcommand{\cvpubsep}{%
+  \par\vspace{\cvpubgap}%
+  \stepcounter{cvpubseps}%
+}
+
+% Title and authors take the remaining width; the venue column is the
+% measured width of the widest badge on this tier.
+\newcommand{\pubentry}[4]{%
+  \settowidth{\cvtmp}{{\cvfont{\cvsmallsize}{\cvsmallbase}\bfseries\color{accent}#3\hspace{0.16em}{\cvfont{\cvtinysize}{\cvtinybase}\raisebox{0.15ex}{$\nearrow$}}}}%
+  \ifdim\cvtmp>\cvmaxvenuewidth
+    \global\cvmaxvenuewidth=\cvtmp
+  \fi
+  \cvleftwidth=\dimexpr\linewidth-\cvvenuewidth-0.8em\relax
+  \par\noindent
+  \begin{minipage}[t]{\cvleftwidth}
+    \raggedright
+    {\bfseries #1\par}%
+    \vspace{\cvpubinner}%
+    {\cvfont{\cvsmallsize}{\cvsmallbase}\color{ink!85}\emph{#2}\par}%
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{\cvvenuewidth}
+    \raggedleft
+    \href{#4}{{\cvfont{\cvsmallsize}{\cvsmallbase}\bfseries\color{accent}#3\hspace{0.16em}{\cvfont{\cvtinysize}{\cvtinybase}\raisebox{0.15ex}{$\nearrow$}}}}%
+    \par
+  \end{minipage}\par
+}
+
+\newlist{cvlist}{itemize}{1}
+\newlist{cvservicelist}{itemize}{1}
+\cvrefreshlists
+
+% Reviewer entries rebalance themselves as items are added or removed.
+\NewDocumentEnvironment{cvservice}{}{%
+  \par\nointerlineskip
+  \noindent\begin{minipage}[t]{\linewidth}%
+  \setlength{\multicolsep}{0pt}%
+  \begin{multicols}{2}%
+  \begin{cvservicelist}%
+}{%
+  \end{cvservicelist}%
+  \end{multicols}%
+  \end{minipage}\par
+}
+
+\makeatletter
+\NewDocumentEnvironment{cvpage}{+b}{}{%
+  \cvselect{#1}%
+  \cvglobalizegeometry
+  \pagestyle{empty}%
+  \thispagestyle{empty}%
+  \cvfont{\cvfontsize}{\cvbaseline}%
+  \color{ink}%
+  \cvrefreshlists
+  % Keep the shipped page the same height as the measured vbox.
+  \global\topskip=0pt
+  \nointerlineskip
+  #1\par
+  \vfill
+  {\raggedleft\cvfont{\cvfootsize}{\cvfootbase}\color{muted}\textit{Last update: Sept. 2026}\par}%
+}
+\makeatother
+
+% ==================== Document ====================
+\begin{document}
+\color{ink}
+\begin{cvpage}
+
+% -------------------- HEADER --------------------
+\vspace*{1pt}
+{\centering
+  {\cvfont{\cvnamesize}{\cvnamebase}\scshape\bfseries\textls[35]{Bingliang Li}%
+    \hspace{0.62em}%
+    {\mdseries\upshape\color{muted!70}\rule{0.6pt}{0.68em}}%
+    \hspace{0.52em}%
+    \cvzhname\par}%
+  \vspace{\cvnamegap}%
+  {\cvfont{\cvsmallsize}{\cvsmallbase}%
+    {\color{accent}\faPhone*}\hspace{0.32em}+86-158-3396-1561%
+    \cvcontactsep
+    \href{mailto:bing.liang.li@outlook.com}{{\color{accent}\faEnvelope}\hspace{0.32em}bing.liang.li@outlook.com}%
+    \cvcontactsep
+    {\color{accent}\faWeixin}\hspace{0.32em}lbingl1561%
+    \cvcontactsep
+    \href{https://scholar.google.com/citations?user=fnZiWhMAAAAJ&hl}{{\color{accent}\faGoogle}\hspace{0.32em}Google Scholar}%
+    \cvcontactsep
+    \href{https://bingliangli.github.io/}{{\color{accent}\faGlobe}\hspace{0.32em}Homepage}%
+    % \cvcontactsep
+    % \href{https://github.com/BingliangLi}{{\color{accent}\faGithub}\hspace{0.32em}/BingliangLi}%
+  \par}%
+}
+
+% -------------------- EDUCATION --------------------
+\cvsection{Education}
+
+% \cventry{The University of New South Wales}{Ph.D. Student, Computer Science}{Sept. 2026 -- Present}
+% \begin{cvlist}
+%   \item Research interest: Open-World Multimodal Generation
+%   \item Advisors: Huadong Mo, Yuekang Li, Haibo Zhang
+% \end{cvlist}
+% \cventrysep
+
+\cventry{The Chinese University of Hong Kong, Shenzhen}{M.S., Data Science}{Sept. 2022 -- June 2024}
+\begin{cvlist}
+  \item First-Class Merit Scholarship, 2023
+  \item GPA: 3.38/4.0
+\end{cvlist}
+
+\cventrysep
+
+\cventry{Lanzhou University}{B.S., Computer Science}{Sept. 2018 -- June 2022}
+\begin{cvlist}
+  \item First-Class Scholarship of Lanzhou University (top 3\%), 2021
+  \item Weighted Average Score: 85.3/100
+\end{cvlist}
+
+% -------------------- PUBLICATIONS & PREPRINTS --------------------
+\cvsection{Publications \& Preprints}
+
+\pubentry
+  {StoryBlender: Inter-Shot Consistent and Editable 3D Storyboard with Spatial-temporal~Dynamics}
+  {\textbf{\color{ink}Bingliang Li}, Zhenhong Sun, Jiaming Bian, Yuehao Wu, Yifu Wang, Hongdong Li, Yatao Bian, Huadong Mo, Daoyi~Dong}
+  {ECCV 2026}
+  {https://arxiv.org/abs/2604.03315}
+\cvpubsep
+\pubentry
+  {Look-Before-Move: Narrative-Grounded World Visual Attention in Dynamic 3D Story Worlds}
+  {Jiaming Bian, \textbf{\color{ink}Bingliang Li}, Yuehao Wu, Pichao Wang, Zhi Wang, Hailan Ma, Huadong Mo, Zhenhong Sun}
+  {NeurIPS 2026}
+  {https://arxiv.org/abs/2606.26964}
+\cvpubsep
+\pubentry
+  {Tri-Ergon: Fine-grained Video-to-Audio Generation with Multi-modal Conditions and LUFS~Control}
+  {\textbf{\color{ink}Bingliang Li}, Fengyu Yang, Yuxin Mao, Qingwen Ye, Hongkai Chen, Yiran Zhong}
+  {AAAI 2025}
+  {https://ojs.aaai.org/index.php/AAAI/article/view/32487}
+\cvpubsep
+\pubentry
+  {Open-World Human-Object Interaction Detection via Multi-modal Prompts}
+  {Jie Yang*, \textbf{\color{ink}Bingliang Li*}, Ailing Zeng, Lei Zhang, Ruimao Zhang}
+  {CVPR 2024}
+  {https://openaccess.thecvf.com/content/CVPR2024/html/Yang_Open-World_Human-Object_Interaction_Detection_via_Multi-modal_Prompts_CVPR_2024_paper.html}
+\cvpubsep
+\pubentry
+  {FreeMan: Towards Benchmarking 3D Human Pose Estimation under Real-World Conditions}
+  {Jiong Wang*, Fengyu Yang*, \textbf{\color{ink}Bingliang Li}, Wenbo Gou, Danqi Yan, Ailing Zeng, Yijun Gao, Junle Wang, Yanqing Jing, Ruimao Zhang}
+  {CVPR 2024}
+  {https://openaccess.thecvf.com/content/CVPR2024/html/Wang_FreeMan_Towards_Benchmarking_3D_Human_Pose_Estimation_under_Real-World_Conditions_CVPR_2024_paper.html}
+\cvpubsep
+\pubentry
+  {Dance with You: The Diversity Controllable Dancer Generation via Diffusion Models}
+  {Siyue Yao*, Mingjie Sun*, \textbf{\color{ink}Bingliang Li}, Fengyu Yang, Junle Wang, Ruimao Zhang}
+  {ACM MM 2023}
+  {https://dl.acm.org/doi/10.1145/3581783.3612046}
+
+% -------------------- EXPERIENCE --------------------
+\cvsection{Experience}
+
+\cventry{Research Intern}{Kling AI -- Kuaishou Technology}{2026 -- Present}
+\begin{cvlist}
+  \item Controllable video generation and editing
+\end{cvlist}
+
+\cventrysep
+
+\cventry{Research Assistant}{UNSW Sydney}{2025 -- 2026}
+\begin{cvlist}
+  \item Controllable video generation via 3D proxy
+\end{cvlist}
+
+\cventrysep
+
+\cventry{Algorithm Engineer}{\cvlink{http://www.mi.com}{Xiaomi Inc.\ -- AI Lab}}{2024 -- 2025}
+\begin{cvlist}
+  \item LLMs for structured data understanding with RAG and advanced reasoning
+\end{cvlist}
+
+\cventrysep
+
+\cventry{Research Intern}{\cvlink{http://www.vivo.com}{Vivo Communication Technology Co.\ Ltd.}}{2023 -- 2024}
+\begin{cvlist}
+  \item Video-to-audio generation using DiT with fine-grained multi-modal control
+  \item Digital Humans
+\end{cvlist}
+
+\cventrysep
+
+\cventry{Kaggle Competitions Expert}{\cvlink{https://www.kaggle.com/bingliangli}{Kaggle Profile (Highest rank: 2,637 / 204,964)}}{}
+\begin{cvlist}
+  \item \cvlink{https://www.kaggle.com/competitions/image-matching-challenge-2023}{Image Matching Challenge 2023} (\cvlink{https://image-matching-workshop.github.io/cvpr2023/}{CVPR'23 Workshop: Image Matching: Local Features \& Beyond}), top 8\%
+  \item \cvlink{https://www.kaggle.com/competitions/commonlitreadabilityprize}{CommonLit Readability Prize}, top 2\%
+\end{cvlist}
+
+% -------------------- SKILLS --------------------
+\cvsection{Skills}
+
+{\renewcommand{\arraystretch}{\cvarraystretch}%
+\noindent\begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{\hspace{1.35em}}>{\raggedright\arraybackslash}X@{}}
+  Programming Languages & Python, C++, Swift, SQL \\
+  Deep Learning Frameworks \& Infrastructure & PyTorch, Transformers, Diffusers, Accelerate, DeepSpeed \\
+  AI Development Tools & Claude Code, OpenAI Codex, ComfyUI, Gradio, Weights \& Biases \\
+  3D \& Media Tools & Unreal Engine, Blender, OpenCV, FFmpeg \\
+  Languages & \textbf{English} Fluent (TOEFL iBT: 5)\cvsep\textbf{Chinese} Native
+\end{tabularx}\par}
+
+% -------------------- ACADEMIC SERVICE --------------------
+\cvsection{Academic Service}
+
+\begin{cvservice}
+  \item Reviewer, ACM MM 2023, 2024, 2025
+  \item Reviewer, NeurIPS 2025, 2026
+  \item Reviewer, AAAI 2026
+  \item Reviewer, ECCV 2026
+  \item Reviewer, ICLR 2027
+  \item Reviewer, CVPR 2027
+\end{cvservice}
+
+\end{cvpage}
+\end{document}

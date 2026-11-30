@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /files/Bingliang_Li_CV.pdf
+
+Sitemap: https://bingliangli.github.io/sitemap-index.xml

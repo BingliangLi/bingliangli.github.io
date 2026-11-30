@@ -1,0 +1,330 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+interface Props {
+  showVisitorMap?: boolean;
+}
+
+const { showVisitorMap = true } = Astro.props;
+const year = new Date().getFullYear();
+const mapWidth = site.visitorMapWidth;
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-colophon">
+      <div class="footer-brand-row">
+        <span class="footer-name">{site.name}</span>
+        {/*
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <span class="footer-role">{site.affiliation}</span>
+        */}
+      </div>
+      <p class="footer-copy">
+        Open-world multimodal perception &amp; generation — video, 3D storyboards, and audio.
+      </p>
+      <nav class="footer-links" aria-label="Footer links">
+        <a class="footer-link" href={`mailto:${site.email}`}>Email</a>
+        <button
+          type="button"
+          class="footer-link"
+          data-footer-copy={site.wechat}
+          data-footer-copy-message="WeChat ID copied to clipboard"
+          aria-label={`Copy WeChat ID (${site.wechat})`}
+        >
+          WeChat
+        </button>
+        {site.links.map((link) => (
+          <a
+            class="footer-link"
+            href={link.href}
+            target={link.external ? '_blank' : undefined}
+            rel={link.external ? 'noopener noreferrer' : undefined}
+          >
+            {link.id === 'cv' ? 'CV' : link.label}
+          </a>
+        ))}
+        <a class="footer-link footer-top-link" href="#top">
+          <span>Back to top</span>
+          <Icon name="arrow-up" size={14} />
+        </a>
+      </nav>
+      <p class="footer-meta tabular">© {year} {site.name}</p>
+    </div>
+
+    {showVisitorMap && (
+      <div class="visitor-card" aria-label="Visitor map" style={`--visitor-map-width: ${mapWidth}px`}>
+        <span class="visitor-label">Visitor Map</span>
+        <div class="visitor-frame" data-visitor-frame>
+          <div class="visitor-canvas" data-visitor-canvas>
+            <script
+              is:inline
+              type="text/javascript"
+              id="mapmyvisitors"
+              src={site.visitorMapSrc}
+              async
+            ></script>
+          </div>
+        </div>
+      </div>
+    )}
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-block-start: 1px solid var(--color-border-separator);
+    background-color: var(--color-bg-sunken);
+    padding-block: var(--space-10);
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  @media (min-width: 50rem) {
+    .footer-inner {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+  }
+
+  .footer-colophon {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .footer-brand-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .footer-name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  .footer-sep,
+  .footer-role {
+    font-size: var(--text-ui);
+    color: var(--color-text-secondary);
+  }
+
+  .footer-copy {
+    font-size: var(--text-ui);
+    color: var(--color-text-secondary);
+    max-width: 46ch;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-5);
+    margin-block-start: var(--space-1);
+  }
+
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 36px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-secondary);
+    font-family: inherit;
+    font-size: var(--text-ui);
+    font-weight: 500;
+    line-height: inherit;
+    text-decoration: underline;
+    text-underline-position: from-font;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--color-border-default);
+    cursor: pointer;
+    transition-property: color, text-decoration-color;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-out);
+  }
+
+  @media (pointer: coarse) {
+    .footer-link {
+      min-height: 44px;
+    }
+  }
+
+  @media (hover: hover) {
+    .footer-link:hover {
+      color: var(--color-accent-text);
+      text-decoration-color: currentColor;
+    }
+  }
+
+  .footer-meta {
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    color: var(--color-text-secondary);
+    margin-block-start: var(--space-1);
+  }
+
+  /* Concentric visitor map card (10px padding + 10px inner radius = 20px outer) */
+  .visitor-card {
+    --visitor-map-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: fit-content;
+    max-width: 100%;
+    padding: 10px;
+    border-radius: 20px;
+    background-color: var(--color-bg-surface);
+    border: 1px solid transparent;
+    box-shadow: var(--shadow-border);
+  }
+
+  .visitor-label {
+    align-self: stretch;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  /*
+    Give the native MapMyVisitors graphic equal inset padding on every side.
+    The map art itself is flush on the east; without this inset the right edge
+    reads as "cut off" against the card. On narrow viewports we scale the
+    whole padded well uniformly so nothing is clipped.
+  */
+  .visitor-frame {
+    --visitor-inset: 8px;
+    width: min(100%, calc(var(--visitor-map-width) + (var(--visitor-inset) * 2)));
+    padding: var(--visitor-inset);
+    border-radius: 10px;
+    background-color: var(--color-diagram-canvas);
+    box-shadow: inset 0 0 0 1px var(--image-outline);
+    overflow: hidden;
+  }
+
+  .visitor-canvas {
+    position: relative;
+    width: var(--visitor-map-width);
+    max-width: none;
+    margin-inline: auto;
+    line-height: 0;
+    transform-origin: top left;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .visitor-canvas :global(#mapmyvisitors-widget) {
+    display: block !important;
+    width: var(--visitor-map-width) !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  .visitor-canvas :global(.mapmyvisitors-map-container),
+  .visitor-canvas :global(.mapmyvisitors-map),
+  .visitor-canvas :global(.jvectormap-container),
+  .visitor-canvas :global(svg) {
+    max-width: none !important;
+    width: var(--visitor-map-width) !important;
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('[data-footer-copy]').forEach((btn) => {
+      const label = btn.textContent;
+      let resetTimer;
+      btn.addEventListener('click', async () => {
+        const value = btn.getAttribute('data-footer-copy') || '';
+        const message = btn.getAttribute('data-footer-copy-message') || 'Copied to clipboard';
+        try {
+          await navigator.clipboard.writeText(value);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = value;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        btn.textContent = 'Copied';
+        if (typeof window.__announceStatus === 'function') {
+          window.__announceStatus(message);
+        }
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          btn.textContent = label;
+        }, 2200);
+      });
+    });
+  })();
+</script>
+
+<script is:inline>
+  (() => {
+    const frame = document.querySelector('[data-visitor-frame]');
+    const canvas = document.querySelector('[data-visitor-canvas]');
+    const card = document.querySelector('.visitor-card');
+    if (!frame || !canvas || !card) return;
+
+    const naturalW =
+      Number.parseFloat(getComputedStyle(card).getPropertyValue('--visitor-map-width')) || 300;
+
+    const fit = () => {
+      const available = frame.clientWidth;
+      if (available <= 0) return;
+
+      // Reset before measuring so we don't compound scales.
+      canvas.style.transform = '';
+      canvas.style.width = `${naturalW}px`;
+      frame.style.height = '';
+
+      if (available + 0.5 < naturalW) {
+        const scale = available / naturalW;
+        const widget = canvas.querySelector('#mapmyvisitors-widget');
+        const naturalH = widget instanceof HTMLElement
+          ? Math.max(widget.offsetHeight, widget.scrollHeight, 160)
+          : 160;
+        canvas.style.transform = `scale(${scale})`;
+        frame.style.height = `${Math.ceil(naturalH * scale) + (parseFloat(getComputedStyle(frame).paddingTop) * 2)}px`;
+      }
+    };
+
+    const mo = new MutationObserver(fit);
+    mo.observe(canvas, { childList: true, subtree: true });
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(fit).observe(frame);
+      new ResizeObserver(fit).observe(card);
+    }
+    window.addEventListener('resize', fit, { passive: true });
+
+    let tries = 0;
+    const boot = window.setInterval(() => {
+      fit();
+      tries += 1;
+      if (canvas.querySelector('#mapmyvisitors-widget') || tries > 50) {
+        window.clearInterval(boot);
+        fit();
+      }
+    }, 100);
+  })();
+</script>

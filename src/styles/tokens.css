@@ -1,0 +1,231 @@
+/* ==========================================================================
+   Design Tokens — Editorial Research Monograph
+   Two-tier OKLCH color system (Primitives -> Semantics), 100% sRGB in-gamut,
+   verified for WCAG 2.2 AA & APCA contrast in both light and dark modes.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------------
+     Tier 1: Color Primitives (Warm Stone Neutral · Pacific Pine Teal · Emerald)
+     Never reference primitives directly inside component styles.
+     ------------------------------------------------------------------------ */
+  --neutral-0:   oklch(0.994 0.002 78);
+  --neutral-50:  oklch(0.982 0.004 78);
+  --neutral-100: oklch(0.952 0.006 78);
+  --neutral-150: oklch(0.918 0.007 78);
+  --neutral-200: oklch(0.878 0.008 78);
+  --neutral-300: oklch(0.790 0.009 78);
+  --neutral-400: oklch(0.635 0.010 78);
+  --neutral-500: oklch(0.555 0.010 78);
+  --neutral-600: oklch(0.450 0.010 78);
+  --neutral-700: oklch(0.355 0.009 78);
+  --neutral-800: oklch(0.278 0.008 78);
+  --neutral-850: oklch(0.232 0.007 78);
+  --neutral-900: oklch(0.185 0.006 78);
+  --neutral-950: oklch(0.155 0.005 78);
+
+  --teal-50:  oklch(0.968 0.014 202);
+  --teal-100: oklch(0.928 0.028 202);
+  --teal-200: oklch(0.855 0.048 202);
+  --teal-300: oklch(0.785 0.068 202);
+  --teal-400: oklch(0.720 0.078 202);
+  --teal-500: oklch(0.560 0.082 202);
+  --teal-600: oklch(0.455 0.072 202);
+  --teal-700: oklch(0.390 0.062 202);
+  --teal-800: oklch(0.305 0.048 202);
+  --teal-900: oklch(0.245 0.034 202);
+  --teal-950: oklch(0.205 0.026 202);
+
+  --green-50:  oklch(0.962 0.018 155);
+  --green-200: oklch(0.840 0.055 155);
+  --green-300: oklch(0.790 0.095 155);
+  --green-700: oklch(0.425 0.092 155);
+  --green-800: oklch(0.380 0.064 155);
+  --green-900: oklch(0.235 0.040 155);
+
+  /* ------------------------------------------------------------------------
+     Tier 2: Semantic Tokens (Light Appearance)
+     ------------------------------------------------------------------------ */
+  --color-bg-page:            var(--neutral-50);
+  --color-bg-surface:         var(--neutral-0);
+  --color-bg-raised:          var(--neutral-0);
+  --color-bg-sunken:          var(--neutral-100);
+  --color-bg-hover:           var(--neutral-150);
+  --color-bg-header:          oklch(0.982 0.004 78 / 0.88);
+  --color-bg-scrim:           oklch(0.155 0.005 78 / 0.48);
+  --color-diagram-canvas:     oklch(0.992 0.002 78);
+
+  --color-text-primary:       var(--neutral-950);
+  --color-text-secondary:     var(--neutral-600);
+  --color-text-on-accent:     var(--neutral-50);
+
+  --color-border-subtle:      var(--neutral-200);
+  --color-border-default:     var(--neutral-300);
+  --color-border-strong:      var(--neutral-400);
+  --color-border-separator:   var(--neutral-200);
+  --color-border-focus:       var(--teal-600);
+
+  --color-accent-subtle:      var(--teal-50);
+  --color-accent-border:      var(--teal-200);
+  --color-accent-solid:       var(--teal-600);
+  --color-accent-solid-hover: var(--teal-700);
+  --color-accent-text:        var(--teal-700);
+
+  --color-success-subtle:     var(--green-50);
+  --color-success-border:     var(--green-200);
+  --color-success-text:       var(--green-700);
+
+  --color-wechat-solid:       var(--green-700);
+  --color-wechat-solid-hover: var(--green-800);
+  --color-wechat-text:        var(--neutral-50);
+  --color-cv-solid:           var(--neutral-800);
+  --color-cv-solid-hover:     var(--neutral-900);
+  --color-cv-text:            var(--neutral-50);
+  --color-scholar-solid:      oklch(0.46 0.13 255);
+  --color-scholar-solid-hover: oklch(0.40 0.13 255);
+  --color-scholar-text:       var(--neutral-50);
+  --color-github-solid:       var(--neutral-900);
+  --color-github-solid-hover: var(--neutral-950);
+  --color-github-text:        var(--neutral-50);
+  --color-kaggle-solid:       oklch(0.50 0.12 230);
+  --color-kaggle-solid-hover: oklch(0.44 0.12 230);
+  --color-kaggle-text:        var(--neutral-50);
+
+  /* Elevation & Image Outlines (pure black/white per better-ui) */
+  --shadow-border:
+    0px 0px 0px 1px oklch(0 0 0 / 0.06),
+    0px 1px 2px -1px oklch(0 0 0 / 0.06),
+    0px 2px 4px 0px oklch(0 0 0 / 0.04);
+  --shadow-border-hover:
+    0px 0px 0px 1px oklch(0 0 0 / 0.09),
+    0px 2px 5px -1px oklch(0 0 0 / 0.08),
+    0px 8px 16px -4px oklch(0 0 0 / 0.06);
+  --shadow-dialog:
+    0px 0px 0px 1px oklch(0 0 0 / 0.08),
+    0px 12px 32px -8px oklch(0 0 0 / 0.16),
+    0px 4px 12px -2px oklch(0 0 0 / 0.08);
+  --image-outline: oklch(0 0 0 / 0.1);
+
+  /* Typography */
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-display: clamp(2.25rem, 4.2vw, 3rem);
+  --text-title: clamp(1.5rem, 2.5vw, 1.875rem);
+  --text-heading: 1.125rem;
+  --text-body: 1rem;
+  --text-ui: 0.875rem;
+  --text-caption: 0.8125rem;
+  --text-overline: 0.75rem;
+
+  /* Spacing & Layout */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-20: 5rem;    /* 80px */
+
+  --container-max: 68rem;
+  --measure-prose: 58ch;
+  --header-height: 4rem;
+
+  /* Radii (used concentrically: outer = inner + padding) */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-out: ease-out;
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-medium: 250ms;
+  --duration-enter: 300ms;
+}
+
+/* ==========================================================================
+   Dark Appearance (Single authoritative switching mechanism: data-theme="dark")
+   Hand-tuned: wider dark surface separation, desaturated accent chroma
+   ========================================================================== */
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg-page:            var(--neutral-900);
+  --color-bg-surface:         var(--neutral-850);
+  --color-bg-raised:          var(--neutral-800);
+  --color-bg-sunken:          var(--neutral-950);
+  --color-bg-hover:           oklch(0.312 0.008 78);
+  --color-bg-header:          oklch(0.185 0.006 78 / 0.88);
+  --color-bg-scrim:           oklch(0.080 0.004 78 / 0.68);
+  --color-diagram-canvas:     oklch(0.952 0.004 78);
+
+  --color-text-primary:       var(--neutral-50);
+  --color-text-secondary:     oklch(0.795 0.008 78);
+  --color-text-on-accent:     var(--neutral-950);
+
+  --color-border-subtle:      oklch(0.300 0.007 78);
+  --color-border-default:     oklch(0.385 0.008 78);
+  --color-border-strong:      var(--neutral-400);
+  --color-border-separator:   oklch(0.300 0.007 78);
+  --color-border-focus:       var(--teal-300);
+
+  --color-accent-subtle:      var(--teal-950);
+  --color-accent-border:      var(--teal-800);
+  --color-accent-solid:       var(--teal-300);
+  --color-accent-solid-hover: oklch(0.840 0.062 202);
+  --color-accent-text:        var(--teal-300);
+
+  --color-success-subtle:     var(--green-900);
+  --color-success-border:     var(--green-800);
+  --color-success-text:       var(--green-300);
+
+  --color-wechat-solid:       var(--green-300);
+  --color-wechat-solid-hover: oklch(0.860 0.080 155);
+  --color-wechat-text:        var(--neutral-950);
+  --color-cv-solid:           var(--neutral-100);
+  --color-cv-solid-hover:     var(--neutral-50);
+  --color-cv-text:            var(--neutral-950);
+  --color-scholar-solid:      oklch(0.78 0.10 255);
+  --color-scholar-solid-hover: oklch(0.84 0.08 255);
+  --color-scholar-text:       var(--neutral-950);
+  --color-github-solid:       var(--neutral-100);
+  --color-github-solid-hover: var(--neutral-50);
+  --color-github-text:        var(--neutral-950);
+  --color-kaggle-solid:       oklch(0.80 0.10 220);
+  --color-kaggle-solid-hover: oklch(0.86 0.08 220);
+  --color-kaggle-text:        var(--neutral-950);
+
+  --shadow-border: 0 0 0 1px oklch(1 0 0 / 0.08);
+  --shadow-border-hover: 0 0 0 1px oklch(1 0 0 / 0.14);
+  --shadow-dialog:
+    0 0 0 1px oklch(1 0 0 / 0.12),
+    0 18px 42px -10px oklch(0 0 0 / 0.55);
+  --image-outline: oklch(1 0 0 / 0.1);
+}
+
+/* Increased-contrast mode: explicit values per appearance */
+@media (prefers-contrast: more) {
+  :root {
+    --color-text-secondary: var(--neutral-800);
+    --color-border-subtle:  var(--neutral-400);
+    --color-border-default: var(--neutral-600);
+    --color-accent-text:    var(--teal-800);
+  }
+
+  html[data-theme='dark'] {
+    --color-text-secondary: var(--neutral-150);
+    --color-border-subtle:  var(--neutral-500);
+    --color-border-default: var(--neutral-400);
+    --color-accent-text:    var(--teal-200);
+  }
+}

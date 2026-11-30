@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import News from '../components/News.astro';
+import Publications from '../components/Publications.astro';
+import Background from '../components/Background.astro';
+import Service from '../components/Service.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+import { publications } from '../data/publications';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      name: site.name,
+      url: site.url,
+      image: new URL(site.avatar, site.url).toString(),
+      email: `mailto:${site.email}`,
+      jobTitle: site.role,
+      affiliation: {
+        '@type': 'Organization',
+        name: site.affiliation,
+      },
+      sameAs: site.links.filter((l) => l.external).map((l) => l.href),
+    },
+    ...publications.map((pub) => ({
+      '@type': 'ScholarlyArticle',
+      headline: pub.title,
+      author: pub.authors.map((a) => ({ '@type': 'Person', name: a.name })),
+      datePublished: String(pub.year),
+      url: pub.paperUrl,
+      isPartOf: {
+        '@type': 'PublicationEvent',
+        name: pub.venueFull,
+      },
+    })),
+  ],
+};
+---
+
+<BaseLayout title={site.siteTitle} description={site.description} canonicalPath="/" jsonLd={jsonLd}>
+  <Header currentPath="/" />
+  <main id="main-content" tabindex="-1">
+    <Hero />
+    <News />
+    <Publications />
+    <Background />
+    <Service />
+  </main>
+  <Footer showVisitorMap={true} />
+</BaseLayout>

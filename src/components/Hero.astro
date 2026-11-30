@@ -1,0 +1,489 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+
+<section id="about" class="hero section" aria-labelledby="hero-heading">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      {/*
+        <div class="hero-eyebrow stagger-item" data-stagger="1">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>{site.role} · {site.affiliation}</span>
+        </div>
+      */}
+
+      <h1 id="hero-heading" class="hero-title stagger-item" data-stagger="1">
+        {site.name}
+      </h1>
+
+      <div class="hero-prose stagger-item" data-stagger="2">
+        <p>
+          Hello there! I am Bingliang Li (李炳良). I obtained my master’s degree from{' '}
+          <strong>The Chinese University of Hong Kong, Shenzhen</strong>, supervised by{' '}
+          <a
+            class="prose-link"
+            href={site.mastersAdvisor.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >{site.mastersAdvisor.name}</a>, and my bachelor’s degree from <strong>Lanzhou University</strong>.
+        </p>
+        {/*
+          Hidden while applying to additional PhD programs. Restore site.advisors in src/data/site.ts with this copy.
+          <del class="playful-del">If everything goes with the plan</del>, I will start my PhD journey at
+          the <strong>University of New South Wales</strong> in
+          <del class="playful-del">late 2025</del>
+          <del class="playful-del">early 2026</del>
+          <del class="playful-del">mid 2026</del>
+          <strong>late 2026</strong> (thanks to the Australian immigration Department), co-supervised by
+          these legends: Prof. Huadong Mo, Dr. Yuekang Li (Joint), Prof. Haibo Zhang (Secondary).
+        */}
+
+        <p>
+          I am a research intern at <strong>Kling AI (Kuaishou)</strong>, working on controllable video
+          generation and editing. My research focuses on{' '}
+          <strong>open-world multimodal perception and generation</strong> across image, audio, 3D, and
+          video. My long-term research goal is to build an interactive system for high-quality video
+          generation and editing. Feel free to reach out anytime.
+        </p>
+      </div>
+
+      <ul class="hero-topics stagger-item" data-stagger="2" aria-label="Research focus areas">
+        {site.researchAreas.map((area) => (
+          <li class="badge topic-tag">{area}</li>
+        ))}
+      </ul>
+
+      <div class="hero-actions-stack stagger-item" data-stagger="3">
+        <div class="hero-action-row">
+          <span class="hero-action-label" id="hero-links-label">Links</span>
+          <nav class="hero-action-buttons" aria-labelledby="hero-links-label">
+            {site.links
+              .filter((link) => link.id !== 'cv')
+              .map((link) => (
+                <a
+                  class:list={['btn', 'btn--icon-start', 'pressable', `btn--${link.id}`]}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={link.ariaLabel}
+                >
+                  <Icon
+                    name={
+                      link.id === 'scholar'
+                        ? 'scholar'
+                        : link.id === 'github'
+                          ? 'github'
+                          : 'kaggle'
+                    }
+                    size={16}
+                  />
+                  <span>{link.id === 'scholar' ? 'Scholar' : link.label}</span>
+                </a>
+              ))}
+          </nav>
+        </div>
+
+        <div class="hero-action-row">
+          <span class="hero-action-label" id="hero-contact-label">Contact</span>
+          <div class="hero-action-buttons" role="group" aria-labelledby="hero-contact-label">
+            <button
+              type="button"
+              class="btn btn--email btn--icon-start pressable"
+              data-copy-text={site.email}
+              data-copy-message="Email address copied to clipboard"
+              data-copy-reset="Email"
+              aria-label={`Copy email (${site.email})`}
+            >
+              <span class="icon-swap">
+                <span class="icon-swap-layer" data-copy-idle data-visible="true">
+                  <Icon name="mail" size={16} />
+                </span>
+                <span class="icon-swap-layer" data-copy-done data-visible="false">
+                  <Icon name="check" size={16} strokeWidth={2} />
+                </span>
+              </span>
+              <span data-copy-label>Email</span>
+            </button>
+
+            <button
+              type="button"
+              class="btn btn--wechat btn--icon-start pressable"
+              data-copy-text={site.wechat}
+              data-copy-message="WeChat ID copied to clipboard"
+              data-copy-reset="WeChat"
+              aria-label={`Copy WeChat ID (${site.wechat})`}
+            >
+              <span class="icon-swap">
+                <span class="icon-swap-layer" data-copy-idle data-visible="true">
+                  <Icon name="wechat" size={16} />
+                </span>
+                <span class="icon-swap-layer" data-copy-done data-visible="false">
+                  <Icon name="check" size={16} strokeWidth={2} />
+                </span>
+              </span>
+              <span data-copy-label>WeChat</span>
+            </button>
+
+            <a class="btn btn--cv btn--icon-start pressable" href="/cv/">
+              <Icon name="file-text" size={16} />
+              <span>Curriculum Vitae</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="hero-portrait-col stagger-item" data-stagger="3" aria-label="Profile portrait and quick facts">
+      <figure class="portrait-card">
+        <div class="portrait-media">
+          <img
+            src={site.avatar}
+            alt={site.avatarAlt}
+            width="652"
+            height="652"
+            loading="eager"
+            decoding="async"
+            class="portrait-img content-image"
+          />
+        </div>
+        <figcaption class="portrait-meta">
+          <div class="portrait-meta-row">
+            <span class="portrait-meta-label">Email</span>
+            <span class="portrait-meta-value tabular">{site.email}</span>
+          </div>
+          {/*
+            Hidden while applying to additional PhD programs.
+            <div class="portrait-meta-row">
+              <span class="portrait-meta-label">Affiliation</span>
+              <span class="portrait-meta-value">UNSW · Incoming PhD</span>
+            </div>
+          */}
+          <div class="portrait-meta-row">
+            <span class="portrait-meta-label">Affiliation</span>
+            <span class="portrait-meta-value">{site.affiliation}</span>
+          </div>
+          <div class="portrait-meta-row">
+            <span class="portrait-meta-label">Focus</span>
+            <span class="portrait-meta-value">Video, 3D &amp; Audio AIGC</span>
+          </div>
+        </figcaption>
+      </figure>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block-start: clamp(2.5rem, 6vw, 4.5rem);
+    padding-block-end: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  @media (min-width: 52rem) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.48fr) minmax(16.5rem, 0.78fr);
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+    }
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--color-accent-text);
+    letter-spacing: 0.01em;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    margin-block-start: 0.42em;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent-solid);
+    flex-shrink: 0;
+  }
+
+  .hero-title {
+    margin-block-start: calc(var(--space-1) * -1);
+  }
+
+  .hero-prose {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: var(--measure-prose);
+    font-size: 1.03125rem;
+    line-height: 1.65;
+    color: var(--color-text-primary);
+  }
+
+  .hero-prose strong {
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .playful-del {
+    color: var(--color-text-secondary);
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--color-border-strong);
+  }
+
+  .hero-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    margin: var(--space-1) 0 0;
+    padding: 0;
+  }
+
+  /* Neutral styling keeps static taxonomy chips distinct from interactive teal controls */
+  .topic-tag {
+    background-color: var(--color-bg-sunken);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  .hero-actions-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-block-start: var(--space-2);
+  }
+
+  .hero-action-row {
+    display: grid;
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-3);
+    row-gap: var(--space-2);
+  }
+
+  .hero-action-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-overline);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  .hero-action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .btn--email,
+  .btn--wechat,
+  .btn--cv,
+  .btn--scholar,
+  .btn--github,
+  .btn--kaggle {
+    border-color: transparent;
+  }
+
+  .btn--email {
+    background-color: var(--color-accent-solid);
+    color: var(--color-text-on-accent);
+  }
+
+  .btn--wechat {
+    background-color: var(--color-wechat-solid);
+    color: var(--color-wechat-text);
+  }
+
+  .btn--cv {
+    background-color: var(--color-cv-solid);
+    color: var(--color-cv-text);
+  }
+
+  .btn--scholar {
+    background-color: var(--color-scholar-solid);
+    color: var(--color-scholar-text);
+  }
+
+  .btn--github {
+    background-color: var(--color-github-solid);
+    color: var(--color-github-text);
+  }
+
+  .btn--kaggle {
+    background-color: var(--color-kaggle-solid);
+    color: var(--color-kaggle-text);
+  }
+
+  @media (hover: hover) {
+    .btn--email:hover {
+      background-color: var(--color-accent-solid-hover);
+      border-color: transparent;
+      color: var(--color-text-on-accent);
+    }
+
+    .btn--wechat:hover {
+      background-color: var(--color-wechat-solid-hover);
+      border-color: transparent;
+      color: var(--color-wechat-text);
+    }
+
+    .btn--cv:hover {
+      background-color: var(--color-cv-solid-hover);
+      border-color: transparent;
+      color: var(--color-cv-text);
+    }
+
+    .btn--scholar:hover {
+      background-color: var(--color-scholar-solid-hover);
+      border-color: transparent;
+      color: var(--color-scholar-text);
+    }
+
+    .btn--github:hover {
+      background-color: var(--color-github-solid-hover);
+      border-color: transparent;
+      color: var(--color-github-text);
+    }
+
+    .btn--kaggle:hover {
+      background-color: var(--color-kaggle-solid-hover);
+      border-color: transparent;
+      color: var(--color-kaggle-text);
+    }
+  }
+
+  [data-copy-text] {
+    min-width: 7.5rem;
+  }
+
+  .hero-portrait-col {
+    min-width: 0;
+  }
+
+  /* Concentric radii: padding 10px + inner radius 12px = outer radius 22px (better-ui) */
+  .portrait-card {
+    margin: 0;
+    max-width: 21rem;
+    padding: 10px;
+    border-radius: 22px;
+    background-color: var(--color-bg-surface);
+    border: 1px solid transparent;
+    box-shadow: var(--shadow-border);
+  }
+
+  .portrait-media {
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: var(--color-bg-sunken);
+  }
+
+  .portrait-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center 22%;
+    border-radius: 12px;
+  }
+
+  .portrait-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-2) var(--space-2);
+  }
+
+  .portrait-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+    font-size: var(--text-caption);
+    line-height: 1.4;
+  }
+
+  .portrait-meta-row + .portrait-meta-row {
+    padding-block-start: var(--space-2);
+    border-block-start: 1px solid var(--color-border-separator);
+  }
+
+  .portrait-meta-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    flex-shrink: 0;
+  }
+
+  .portrait-meta-value {
+    color: var(--color-text-primary);
+    font-weight: 500;
+    text-align: end;
+    overflow-wrap: anywhere;
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const copyText = async (value) => {
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = value;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+    };
+
+    document.querySelectorAll('[data-copy-text]').forEach((btn) => {
+      let resetTimer;
+      btn.addEventListener('click', async () => {
+        const value = btn.getAttribute('data-copy-text') || '';
+        const message = btn.getAttribute('data-copy-message') || 'Copied to clipboard';
+        const resetLabel = btn.getAttribute('data-copy-reset') || 'Copy';
+        const idleIcon = btn.querySelector('[data-copy-idle]');
+        const doneIcon = btn.querySelector('[data-copy-done]');
+        const label = btn.querySelector('[data-copy-label]');
+
+        await copyText(value);
+
+        if (idleIcon) idleIcon.setAttribute('data-visible', 'false');
+        if (doneIcon) doneIcon.setAttribute('data-visible', 'true');
+        if (label) label.textContent = 'Copied';
+        if (typeof window.__announceStatus === 'function') {
+          window.__announceStatus(message);
+        }
+
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          if (idleIcon) idleIcon.setAttribute('data-visible', 'true');
+          if (doneIcon) doneIcon.setAttribute('data-visible', 'false');
+          if (label) label.textContent = resetLabel;
+        }, 2200);
+      });
+    });
+  })();
+</script>

@@ -1,18 +1,15 @@
-# Ignore the contents of the _site directory and other cache directories
-_site/
-.sass-cache/
+# Dependencies
+node_modules/
 
-# Ignore the directory for local files during development
-local/
+# Astro build output & generated types
+dist/
+.astro/
 
-# Ignore the Gemfile that is generated
-Gemfile.lock
-
-# Ingore files created by npm
-node_modules
-package-lock.json
-
-vendor/
-
+# Logs & OS artifacts
+npm-debug.log*
 .DS_Store
 Thumbs.db
+
+# Temporary files
+tmp/
+*.local

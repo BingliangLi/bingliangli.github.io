@@ -1,0 +1,187 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title = site.siteTitle,
+  description = site.description,
+  canonicalPath = '/',
+  jsonLd,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, site.url).toString();
+const ogImageUrl = new URL(site.avatar, site.url).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1917" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Fonts: Newsreader (display serif), Plus Jakarta Sans (UI/body), JetBrains Mono (metadata) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+
+    <!-- Zero-FOUC theme initialization (single mechanism: html[data-theme="dark"]) -->
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const isDark = saved ? saved === 'dark' : prefersDark;
+          if (isDark) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          } else {
+            document.documentElement.removeAttribute('data-theme');
+          }
+        } catch {
+          // Fallback to light theme when storage is restricted
+        }
+      })();
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <slot />
+
+    <!-- Always-mounted empty polite live region for dynamic status announcements -->
+    <div id="live-toast" class="live-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const mql = window.matchMedia('(prefers-color-scheme: dark)');
+
+        const suppressTransitions = (applyTheme) => {
+          const style = document.createElement('style');
+          style.textContent = '*,*::before,*::after{transition:none !important}';
+          document.head.appendChild(style);
+          applyTheme();
+          void document.body.offsetHeight;
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => style.remove());
+          });
+        };
+
+        const syncToggleButtons = () => {
+          const isDark = root.getAttribute('data-theme') === 'dark';
+          document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+            btn.setAttribute('aria-pressed', String(isDark));
+            btn.setAttribute(
+              'aria-label',
+              isDark ? 'Switch to light appearance' : 'Switch to dark appearance'
+            );
+            btn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+            const sun = btn.querySelector('[data-icon-sun]');
+            const moon = btn.querySelector('[data-icon-moon]');
+            if (sun) sun.setAttribute('data-visible', String(!isDark));
+            if (moon) moon.setAttribute('data-visible', String(isDark));
+          });
+        };
+
+        let themeTimer;
+        const applyTheme = (theme, persist = false) => {
+          const commit = () => {
+            if (theme === 'dark') {
+              root.setAttribute('data-theme', 'dark');
+            } else {
+              root.removeAttribute('data-theme');
+            }
+          };
+
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (persist && !reduceMotion) {
+            root.classList.add('theme-animating');
+            commit();
+            window.clearTimeout(themeTimer);
+            themeTimer = window.setTimeout(() => {
+              root.classList.remove('theme-animating');
+            }, 520);
+          } else {
+            suppressTransitions(commit);
+          }
+
+          if (persist) {
+            try {
+              localStorage.setItem('theme', theme);
+            } catch {
+              // ignore storage errors
+            }
+          }
+          syncToggleButtons();
+        };
+
+        // Sync initial button icons immediately without entrance animation
+        syncToggleButtons();
+
+        document.addEventListener('click', (event) => {
+          const target = event.target instanceof Element ? event.target.closest('[data-theme-toggle]') : null;
+          if (!target) return;
+          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          applyTheme(next, true);
+        });
+
+        mql.addEventListener('change', (event) => {
+          try {
+            if (!localStorage.getItem('theme')) {
+              applyTheme(event.matches ? 'dark' : 'light', false);
+            }
+          } catch {
+            applyTheme(event.matches ? 'dark' : 'light', false);
+          }
+        });
+
+        // Shared polite toast announcer
+        let toastTimer;
+        window.__announceStatus = (message) => {
+          const toast = document.getElementById('live-toast');
+          if (!toast) return;
+          window.clearTimeout(toastTimer);
+          toast.textContent = '';
+          requestAnimationFrame(() => {
+            toast.textContent = message;
+            toast.setAttribute('data-open', 'true');
+          });
+          toastTimer = window.setTimeout(() => {
+            toast.setAttribute('data-open', 'false');
+          }, 2600);
+        };
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,237 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const pdfPath = '/files/Bingliang_Li_CV.pdf';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  name: `Curriculum Vitae — ${site.name}`,
+  url: `${site.url}/cv/`,
+  mainEntity: {
+    '@type': 'Person',
+    name: site.name,
+    url: site.url,
+  },
+};
+---
+
+<BaseLayout
+  title={`Curriculum Vitae — ${site.name}`}
+  description="Curriculum Vitae of Bingliang Li."
+  canonicalPath="/cv/"
+  jsonLd={jsonLd}
+>
+  <Header currentPath="/cv/" />
+
+  <main id="main-content">
+    <section class="cv-hero" aria-labelledby="cv-heading">
+      <div class="container">
+        <a class="cv-back stagger-item" data-stagger="1" href="/">
+          <Icon name="arrow-left" size={15} />
+          <span>Back to homepage</span>
+        </a>
+
+        <div class="cv-header-grid">
+          <div class="cv-header-copy">
+            <span class="section-kicker stagger-item" data-stagger="1">CURRICULUM VITAE</span>
+            <h1 id="cv-heading" class="cv-title stagger-item" data-stagger="1">{site.name}</h1>
+            {/*
+              Personal contact is kept out of the HTML so it is not exposed to crawlers.
+              <p>
+                Incoming PhD Student at the University of New South Wales (UNSW)
+                {site.phone} · {site.email} · WeChat {site.wechat}
+              </p>
+            */}
+          </div>
+
+          <div class="cv-header-actions stagger-item" data-stagger="2">
+            <a
+              class="btn btn--primary btn--icon-start pressable"
+              href={pdfPath}
+              download="Bingliang_Li_CV.pdf"
+            >
+              <Icon name="download" size={16} />
+              <span>Download PDF</span>
+            </a>
+            <a
+              class="btn btn--icon-start pressable"
+              href={pdfPath}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="file-text" size={16} />
+              <span>Open PDF</span>
+              <Icon name="arrow-up-right" size={14} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cv-pdf-section" aria-label="Curriculum vitae document">
+      <div class="container">
+        <div class="pdf-shell">
+          <object
+            class="pdf-viewer"
+            data={`${pdfPath}#navpanes=0&view=Fit`}
+            type="application/pdf"
+            aria-label="Curriculum Vitae of Bingliang Li"
+          >
+            <div class="pdf-fallback">
+              <p class="pdf-fallback-title">Inline PDF preview is not supported in this browser.</p>
+              <p class="pdf-fallback-copy">
+                You can download the PDF directly or open it in a dedicated viewer tab.
+              </p>
+              <div class="pdf-fallback-actions">
+                <a
+                  class="btn btn--primary btn--icon-start pressable"
+                  href={pdfPath}
+                  download="Bingliang_Li_CV.pdf"
+                >
+                  <Icon name="download" size={15} />
+                  <span>Download PDF</span>
+                </a>
+                <a
+                  class="btn btn--icon-start pressable"
+                  href={pdfPath}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon name="file-text" size={15} />
+                  <span>Open in new tab</span>
+                  <Icon name="arrow-up-right" size={14} />
+                </a>
+              </div>
+            </div>
+          </object>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer showVisitorMap={false} />
+</BaseLayout>
+
+<style>
+  .cv-hero {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .cv-back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 36px;
+    margin-block-end: var(--space-5);
+    color: var(--color-text-secondary);
+    font-size: var(--text-ui);
+    font-weight: 500;
+    text-decoration: none;
+    transition-property: color;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .cv-back:hover {
+      color: var(--color-accent-text);
+    }
+  }
+
+  .cv-header-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 40rem) {
+    .cv-header-grid {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-8);
+    }
+  }
+
+  .cv-header-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .cv-title {
+    margin-block-start: calc(var(--space-1) * -1);
+  }
+
+  .cv-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    flex-shrink: 0;
+  }
+
+  .cv-pdf-section {
+    padding-block: 0 clamp(3rem, 6vw, 4.5rem);
+  }
+
+  /* Concentric PDF frame: 10px padding + 10px inner radius = 20px outer */
+  .pdf-shell {
+    container-type: inline-size;
+    padding: 10px;
+    border-radius: 20px;
+    background-color: var(--color-bg-surface);
+    border: 1px solid transparent;
+    box-shadow: var(--shadow-border);
+  }
+
+  .pdf-viewer {
+    display: block;
+    width: 100%;
+    /* A4 page (210×297) plus room for the viewer's own toolbar, so the sheet is fully visible. */
+    height: calc(100cqi * 297 / 210 + 6.5rem);
+    border: 0;
+    border-radius: 10px;
+    background-color: var(--color-bg-sunken);
+  }
+
+  .pdf-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: var(--space-3);
+    padding: var(--space-12) var(--space-6);
+    min-height: 280px;
+    border-radius: 10px;
+    background-color: var(--color-bg-sunken);
+  }
+
+  .pdf-fallback-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  .pdf-fallback-copy {
+    font-size: var(--text-ui);
+    color: var(--color-text-secondary);
+    max-width: 44ch;
+  }
+
+  .pdf-fallback-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-block-start: var(--space-2);
+  }
+</style>

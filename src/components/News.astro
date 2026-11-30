@@ -1,0 +1,125 @@
+---
+import { newsItems } from '../data/news';
+---
+
+<section id="news" class="section" aria-labelledby="news-heading">
+  <div class="container">
+    <header class="section-header">
+      <div class="section-heading-group">
+        <span class="section-kicker tabular">01 / NEWS</span>
+        <h2 id="news-heading">Latest Updates</h2>
+      </div>
+    </header>
+
+    <ol class="news-list">
+      {newsItems.map((item) => (
+        <li class="news-item">
+          <div class="news-meta">
+            <time class="news-year tabular" datetime={item.date}>{item.date}</time>
+            {item.venue && (
+              <span class:list={['badge news-venue', item.highlight && 'news-venue--accent']}>
+                {item.venue}
+              </span>
+            )}
+          </div>
+          <p class="news-text">
+            {item.text}
+            {item.papers && item.papers.length > 0 && (
+              <span class="news-links">
+                {' '}
+                {item.papers.map((paper, idx) => (
+                  <>
+                    <a
+                      class="prose-link news-jump"
+                      href={`#paper-${paper.id}`}
+                      aria-label={
+                        item.papers!.length === 1
+                          ? `View paper — ${paper.label}`
+                          : `View ${paper.label}`
+                      }
+                    >
+                      {item.papers!.length === 1 ? 'View paper' : `View ${paper.label}`}
+                    </a>{idx < item.papers!.length - 1 ? ' · ' : ''}
+                  </>
+                ))}
+              </span>
+            )}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .news-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 54rem;
+  }
+
+  .news-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2) var(--space-6);
+    align-items: baseline;
+    padding-block: var(--space-3);
+    border-block-end: 1px solid var(--color-border-separator);
+  }
+
+  .news-item:last-child {
+    border-block-end: none;
+    padding-block-end: 0;
+  }
+
+  @media (min-width: 38rem) {
+    .news-item {
+      grid-template-columns: 9.5rem minmax(0, 1fr);
+    }
+  }
+
+  .news-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-shrink: 0;
+  }
+
+  .news-year {
+    font-family: var(--font-mono);
+    font-size: var(--text-ui);
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    min-width: 2.75rem;
+  }
+
+  .news-venue {
+    background-color: var(--color-bg-sunken);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  .news-venue--accent {
+    background-color: var(--color-accent-subtle);
+    color: var(--color-accent-text);
+    border-color: var(--color-accent-border);
+  }
+
+  .news-text {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--color-text-primary);
+  }
+
+  .news-jump {
+    font-size: var(--text-ui);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+</style>
