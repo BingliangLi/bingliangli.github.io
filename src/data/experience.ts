@@ -46,6 +46,7 @@ export const experience: TimelineEntry[] = [
     period: '2026 – Present',
     role: 'Research Intern',
     organization: 'Kling AI — Kuaishou Technology',
+    url: 'https://kling.ai/',
     detail: 'Controllable video generation and editing.',
   },
   {

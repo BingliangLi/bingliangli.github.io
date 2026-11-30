@@ -198,6 +198,8 @@ import { site } from '../data/site';
     flex-direction: column;
     gap: var(--space-5);
     min-width: 0;
+    container-type: inline-size;
+    container-name: hero-copy;
   }
 
   .hero-eyebrow {
@@ -265,16 +267,26 @@ import { site } from '../data/site';
   .hero-actions-stack {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
+    gap: var(--space-4);
     margin-block-start: var(--space-2);
   }
 
+  /* Labels sit above the buttons until the copy column is wide enough for a side label. */
   .hero-action-row {
-    display: grid;
-    grid-template-columns: 4.75rem minmax(0, 1fr);
-    align-items: center;
-    column-gap: var(--space-3);
-    row-gap: var(--space-2);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  @container hero-copy (min-width: 36rem) {
+    .hero-action-row {
+      display: grid;
+      grid-template-columns: 4.75rem minmax(0, 1fr);
+      align-items: center;
+      column-gap: var(--space-3);
+      row-gap: var(--space-2);
+    }
   }
 
   .hero-action-label {
@@ -376,18 +388,32 @@ import { site } from '../data/site';
   }
 
   .hero-portrait-col {
+    display: flex;
+    justify-content: center;
     min-width: 0;
   }
 
   /* Concentric radii: padding 10px + inner radius 12px = outer radius 22px (better-ui) */
   .portrait-card {
-    margin: 0;
-    max-width: 21rem;
+    margin-block: 0;
+    margin-inline: auto;
+    width: 100%;
     padding: 10px;
     border-radius: 22px;
     background-color: var(--color-bg-surface);
     border: 1px solid transparent;
     box-shadow: var(--shadow-border);
+  }
+
+  @media (min-width: 52rem) {
+    .hero-portrait-col {
+      justify-content: flex-start;
+    }
+
+    .portrait-card {
+      max-width: 21rem;
+      margin-inline: 0;
+    }
   }
 
   .portrait-media {

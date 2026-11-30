@@ -49,36 +49,31 @@ const counts: Record<string, number> = {
           data-first-author={String(pub.firstAuthor)}
           data-topics={pub.topics.join(',')}
         >
-          <button
-            type="button"
-            class:list={['pub-teaser-btn', `pub-teaser-btn--${pub.teaser.kind}`]}
-            data-lightbox-open
-            data-lightbox-src={pub.teaser.src}
-            data-lightbox-alt={pub.teaser.alt}
-            data-lightbox-title={pub.shortName}
-            data-lightbox-kind={pub.teaser.kind}
-            aria-label={`Inspect teaser figure for ${pub.shortName}`}
-          >
-            <img
-              src={pub.teaser.src}
-              alt={pub.teaser.alt}
-              loading="lazy"
-              decoding="async"
-              class:list={['pub-teaser-img', `pub-teaser-img--${pub.teaser.kind}`, 'content-image']}
-            />
-          </button>
+          <div class="pub-media">
+            <span class="badge pub-venue-badge tabular">
+              {pub.venueShort} {pub.year}
+            </span>
+            <button
+              type="button"
+              class:list={['pub-teaser-btn', `pub-teaser-btn--${pub.teaser.kind}`]}
+              data-lightbox-open
+              data-lightbox-src={pub.teaser.src}
+              data-lightbox-alt={pub.teaser.alt}
+              data-lightbox-title={pub.shortName}
+              data-lightbox-kind={pub.teaser.kind}
+              aria-label={`Inspect teaser figure for ${pub.shortName}`}
+            >
+              <img
+                src={pub.teaser.src}
+                alt={pub.teaser.alt}
+                loading="lazy"
+                decoding="async"
+                class:list={['pub-teaser-img', `pub-teaser-img--${pub.teaser.kind}`, 'content-image']}
+              />
+            </button>
+          </div>
 
           <div class="pub-body">
-            <div class="pub-meta-row">
-              <span class="badge pub-venue-badge tabular">
-                {pub.venueShort} {pub.year}
-              </span>
-              {pub.firstAuthor && (
-                <span class="badge pub-role-badge">First Author</span>
-              )}
-              <span class="pub-venue-full">{pub.venueFull}</span>
-            </div>
-
             <h3 class="pub-title">
               <a
                 class="pub-title-link"
@@ -304,6 +299,14 @@ const counts: Record<string, number> = {
     }
   }
 
+  .pub-media {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
   .pub-teaser-btn {
     display: flex;
     align-items: center;
@@ -316,7 +319,6 @@ const counts: Record<string, number> = {
     aspect-ratio: 16 / 10;
     background-color: var(--color-bg-sunken);
     cursor: zoom-in;
-    align-self: start;
   }
 
   .pub-teaser-btn--diagram {
@@ -349,9 +351,14 @@ const counts: Record<string, number> = {
   }
 
   @media (min-width: 48rem) {
-    .pub-teaser-btn {
+    .pub-media {
       align-self: stretch;
-      height: 100%;
+    }
+
+    .pub-teaser-btn {
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 0;
       aspect-ratio: auto;
     }
 
@@ -381,40 +388,15 @@ const counts: Record<string, number> = {
     padding-inline: var(--space-1);
   }
 
-  .pub-meta-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-  }
-
   .pub-venue-badge {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 1rem;
     font-weight: 500;
+    padding-block: 0.35rem;
+    padding-inline: 0.85rem;
     background-color: var(--color-accent-subtle);
     color: var(--color-accent-text);
     border: 1px solid var(--color-accent-border);
-  }
-
-  .pub-role-badge {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    background-color: var(--color-bg-sunken);
-    color: var(--color-text-secondary);
-    border: 1px solid var(--color-border-subtle);
-  }
-
-  .pub-venue-full {
-    font-size: var(--text-caption);
-    color: var(--color-text-secondary);
-    display: none;
-  }
-
-  @media (min-width: 60rem) {
-    .pub-venue-full {
-      display: inline;
-    }
   }
 
   .pub-title {
@@ -423,6 +405,8 @@ const counts: Record<string, number> = {
     font-weight: 500;
     line-height: 1.28;
     letter-spacing: -0.014em;
+    /* Fill the column. Balance would split a long title into even lines before the row is full. */
+    text-wrap: pretty;
   }
 
   .pub-title-link {
