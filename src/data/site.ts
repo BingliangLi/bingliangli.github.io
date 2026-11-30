@@ -15,7 +15,7 @@ export interface SocialLink {
 export const site = {
   name: 'Bingliang Li',
   monogram: 'BL',
-  siteTitle: 'Bingliang Li - Homepage',
+  siteTitle: 'Bingliang Li - Home',
   description:
     'Homepage of Bingliang Li, research intern at Kling AI (Kuaishou), working on open-world multimodal perception and generation across video, 3D storyboards, and audio.',
   url: 'https://bingliangli.github.io',

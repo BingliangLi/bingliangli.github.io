@@ -10,7 +10,7 @@ const pdfPath = '/files/Bingliang_Li_CV.pdf';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
-  name: `Curriculum Vitae — ${site.name}`,
+  name: `${site.name} - CV`,
   url: `${site.url}/cv/`,
   mainEntity: {
     '@type': 'Person',
@@ -21,7 +21,7 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title={`Curriculum Vitae — ${site.name}`}
+  title={`${site.name} - CV`}
   description="Curriculum Vitae of Bingliang Li."
   canonicalPath="/cv/"
   jsonLd={jsonLd}

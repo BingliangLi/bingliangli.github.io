@@ -30,6 +30,7 @@ const ogImageUrl = new URL(site.avatar, site.url).toString();
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f6" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1917" />
 
@@ -60,9 +61,14 @@ const ogImageUrl = new URL(site.avatar, site.url).toString();
     <script is:inline>
       (() => {
         try {
-          const saved = localStorage.getItem('theme');
+          localStorage.removeItem('theme');
+        } catch {
+          // Drop a choice saved by an older version; ignore if storage is blocked.
+        }
+        try {
+          const saved = sessionStorage.getItem('theme');
           const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          const isDark = saved ? saved === 'dark' : prefersDark;
+          const isDark = saved === 'light' || saved === 'dark' ? saved === 'dark' : prefersDark;
           if (isDark) {
             document.documentElement.setAttribute('data-theme', 'dark');
           } else {
@@ -138,12 +144,21 @@ const ogImageUrl = new URL(site.avatar, site.url).toString();
 
           if (persist) {
             try {
-              localStorage.setItem('theme', theme);
+              sessionStorage.setItem('theme', theme);
             } catch {
               // ignore storage errors
             }
           }
           syncToggleButtons();
+        };
+
+        const savedChoice = () => {
+          try {
+            const saved = sessionStorage.getItem('theme');
+            return saved === 'light' || saved === 'dark' ? saved : null;
+          } catch {
+            return null;
+          }
         };
 
         // Sync initial button icons immediately without entrance animation
@@ -157,11 +172,7 @@ const ogImageUrl = new URL(site.avatar, site.url).toString();
         });
 
         mql.addEventListener('change', (event) => {
-          try {
-            if (!localStorage.getItem('theme')) {
-              applyTheme(event.matches ? 'dark' : 'light', false);
-            }
-          } catch {
+          if (!savedChoice()) {
             applyTheme(event.matches ? 'dark' : 'light', false);
           }
         });
